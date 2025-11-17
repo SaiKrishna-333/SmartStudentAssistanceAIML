@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>👨‍🏫 Teacher Dashboard</h1>
+            <div class="user-info">
+                <span id="teacherName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('home')">Home</button>
+            <button class="nav-tab" onclick="showTab('upload')">Upload Photo</button>
+            <button class="nav-tab" onclick="showTab('attendance')">Attendance</button>
+            <button class="nav-tab" onclick="showTab('marks')">Marks</button>
+            <button class="nav-tab" onclick="showTab('feedbacks')">Feedbacks</button>
+            <button class="nav-tab" onclick="showTab('analytics')">Analytics</button>
+            <button class="nav-tab" onclick="showTab('atrisk')">At-Risk Students</button>
+        </div>
+
+        <!-- Home Tab -->
+        <div id="homeTab" class="tab-content">
+            <!-- Alerts Section -->
+            <div id="alertsSection" class="card"
+                style="margin-bottom: 20px; background: #fff3cd; border-left: 4px solid #ffc107;">
+                <h3 style="margin: 0 0 10px 0; color: #856404;">⚠️ Auto Alerts</h3>
+                <div id="alertsList">Loading alerts...</div>
+            </div>
+
+            <!-- Class Mood Section -->
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>😊 Class Mood & Engagement</h3>
+                <div id="classMood">Loading...</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="value" id="totalStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Attendance</h3>
+                    <div class="value" id="avgAttendance">0%</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Avg Predicted Score</h3>
+                    <div class="value" id="avgScore">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>At-Risk Students</h3>
+                    <div class="value risk-danger" id="atRiskCount">0</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>📅 Recent Attendance Logs</h2>
+                    <div id="recentLogs">Loading...</div>
+                </div>
+                <div class="card">
+                    <h2>💬 Recent Feedbacks</h2>
+                    <div id="recentFeedbacks">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Photo Tab -->
+        <div id="uploadTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>📸 Upload Classroom Photo</h2>
+                <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                    <p>Click to upload classroom image</p>
+                    <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(this)">
+                </div>
+                <div id="uploadResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Attendance Tab -->
+        <div id="attendanceTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>📋 Manage Attendance</h2>
+                <input type="date" id="attendanceDate">
+                <div id="studentsList">Loading students...</div>
+                <button class="btn btn-success" onclick="saveAttendance()">Save Attendance</button>
+            </div>
+        </div>
+
+        <!-- Marks Tab -->
+        <div id="marksTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>📝 Manage Marks</h2>
+                <div id="marksForm">
+                    <select id="studentSelect"></select>
+                    <input type="text" id="subject" placeholder="Subject">
+                    <input type="number" id="marks" placeholder="Marks Obtained">
+                    <input type="number" id="maxMarks" placeholder="Maximum Marks" value="100">
+                    <select id="examType">
+                        <option value="Test">Test</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Exam">Exam</option>
+                    </select>
+                    <input type="date" id="examDate">
+                    <button class="btn btn-success" onclick="saveMarks()">Save Marks</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedbacks Tab -->
+        <div id="feedbacksTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>💬 Student Feedbacks</h2>
+                <canvas id="moodChart" width="400" height="200"></canvas>
+                <div id="feedbacksList" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analyticsTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>📊 Class Analytics</h2>
+                <canvas id="riskChart" width="400" height="200"></canvas>
+                <canvas id="attendanceTrend" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <!-- At-Risk Tab -->
+        <div id="atriskTab" class="tab-content" style="display:none;">
+            <div class="card">
+                <h2>⚠️ At-Risk Students</h2>
+                <div id="atriskList">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/teacher.js"></script>
+</body>
+
+</html>
